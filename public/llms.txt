@@ -1,0 +1,61 @@
+# Sayan Deb — Software Developer Portfolio
+
+> Portfolio, engineering journal, and live project index of Sayan Deb, an undergraduate software developer in Kolkata, India building across full-stack TypeScript, C++, Python, computer vision, and quantitative finance tooling.
+
+## Identity & Contact
+
+- Name: Sayan Deb
+- Role: Software Developer (B.Tech Engineering, Heritage Institute of Technology, 2025–2029)
+- Location: Kolkata, West Bengal, India (IST / UTC+05:30)
+- Email: sayandeb2006@gmail.com
+- GitHub: https://github.com/helloSayanDeb
+- LinkedIn: https://www.linkedin.com/in/hellosayandeb
+
+## Primary Routes
+
+- Portfolio Home: `/`
+- Engineering Blog: `/blog`
+- Blog Article Reader: `/blog/[slug]`
+- Links Directory: `/links`
+- Structured Resume / CV: `/resume`
+- Project Architecture Dossiers: `/project/1` through `/project/7`
+
+## Shipped Projects
+
+1. **Vezquill** (`/project/1`, https://vezquill.vercel.app) — Flagship Product
+   - High-performance local-first personal LaTeX workstation with sub-second CircuiTikZ/Math compilation, multi-file tree, vector PDF viewer, visual table generator, and optional AI LaTeX assistant.
+   - Repo: https://github.com/helloSayanDeb/latex-editor
+   - Stack: TypeScript, Node.js, CodeMirror, TeX Live.
+
+2. **GestureLite** (`/project/2`, https://gesture-bulb.vercel.app)
+   - Contactless WebGL smart lamp controlled in real time via TensorFlow.js and MediaPipe 21-point hand landmark tracking with sensor HUD and audio cues.
+   - Repo: https://github.com/helloSayanDeb/gesture-bulb
+   - Stack: Next.js, TypeScript, TensorFlow.js, MediaPipe Hands, WebGL.
+
+3. **ArthaDvisor** (`/project/3`, https://arthadvisor.vercel.app)
+   - Quantitative Indian mutual fund workbench featuring 72 tools, live AMFI/MFAPI data, browser-local AES-GCM CAS decryption, SEBI stock overlap, and FY 2024–26 FIFO capital gains simulation.
+   - Repo: https://github.com/helloSayanDeb/ArthaDvisor
+   - Stack: Next.js, TypeScript, Web Crypto (AES-GCM), AMFI / MFAPI.
+
+4. **BIPSS** (`/project/4`)
+   - Android Bluetooth Low Energy (BLE GATT) biomedical telemetry companion built in Kotlin (Private Repository).
+   - Stack: Kotlin, Android SDK, BLE GATT, Coroutines.
+
+5. **NIARS Research Portal** (`/project/5`, https://niars.vercel.app)
+   - Academic and research institute portal featuring static site generation (SSG), scholar divisions, monograph archives, Framer Motion transitions, and edge security headers.
+   - Stack: Next.js, TypeScript, Tailwind CSS, Framer Motion.
+
+6. **NISL Official Web Portal** (`/project/6`, https://nisl.vercel.app)
+   - Official web portal for the National Institute of Science & Letters (NISL) featuring architectural linework drafting UX, gazette circular search, and WCAG accessibility controls.
+   - Stack: Next.js, React, TypeScript, Tailwind CSS.
+
+7. **IoT Schematic Canvas** (`/project/7`, https://custom-eda-iot.vercel.app)
+   - Browser 2D schematic canvas and I2C validator for nRF52840 / XIAO BLE with interactive wiring, real-time Design Rule Checks (DRC), and bus simulation.
+   - Repo: https://github.com/helloSayanDeb/custom-eda-iot
+   - Stack: TypeScript, React, HTML5 Canvas, I2C / DRC.
+
+## Core Engineering Capabilities
+
+- **Full-Stack Web**: Production Next.js and TypeScript web applications built for accessibility, static SSG, and crisp UX.
+- **Systems & Tooling**: Local-first TeX toolchains, CodeMirror & 2D schematic canvas editors, I2C DRC validators, and Android BLE GATT telemetry.
+- **Vision & Quant**: Browser-native TensorFlow.js & MediaPipe WebGL pipelines alongside deterministic quant finance & Web Crypto analytics.

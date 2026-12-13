@@ -1,66 +1,40 @@
 import React from 'react';
 import { projects } from '@/data/projects';
-import { OverclockNav } from '@/components/OverclockNav';
-import { OverclockHero } from '@/components/OverclockHero';
-import { OverclockStats } from '@/components/OverclockStats';
-import { OverclockProjects } from '@/components/OverclockProjects';
-import { OverclockActivity } from '@/components/OverclockActivity';
-import { OverclockJourney } from '@/components/OverclockJourney';
-import { OverclockTerminal } from '@/components/OverclockTerminal';
-import { OverclockContact } from '@/components/OverclockContact';
-import { OverclockFooter } from '@/components/OverclockFooter';
+import { getAllPosts, getSiteFocus } from '@/lib/blog/repository';
+import { SiteShell } from '@/components/SiteShell';
+import { BlueprintDivider } from '@/components/BlueprintDivider';
+import { HeroSection } from '@/components/HeroSection';
+import { CapabilitiesSection } from '@/components/CapabilitiesSection';
+import { ProjectsSection } from '@/components/ProjectsSection';
+import { TelemetrySection } from '@/components/TelemetrySection';
+import { JourneySection } from '@/components/JourneySection';
+import { LatestPostsSection } from '@/components/LatestPostsSection';
 
-export default function HomePage() {
+export const revalidate = 3600;
+
+export default async function HomePage() {
+  const [allPosts, siteFocus] = await Promise.all([
+    getAllPosts(),
+    getSiteFocus(),
+  ]);
+
   return (
-    <main className="oc">
-      <div className="oc-page-container">
-        {/* Comic Masthead */}
-        <OverclockNav />
-
-        {/* Issue Cover: Sliced Sun + Skyline + Hero Headline + Quick Terminal */}
-        <OverclockHero />
-
-        {/* 4-Panel Stats Strip */}
-        <OverclockStats />
-
-        {/* Transition Break 1 */}
-        <div className="oc-break" aria-hidden="true">
-          <span>CHAPTER I &amp; II · ARCHIVES &amp; PROTOTYPES</span>
-        </div>
-
-        {/* Chapters I & II: 7 Projects (Double-Spreads + Multi-Column Panels) */}
-        <OverclockProjects projects={projects} />
-
-        {/* Transition Break 2 */}
-        <div className="oc-break" aria-hidden="true">
-          <span>CHAPTER III · REAL-TIME CODE TELEMETRY</span>
-        </div>
-
-        {/* Chapter III: Manga GitHub Active Push Radar & Screentone Heatmap */}
-        <OverclockActivity />
-
-        {/* Transition Break 3 */}
-        <div className="oc-break" aria-hidden="true">
-          <span>CHAPTER IV · THE ENGINEERING ARC</span>
-        </div>
-
-        {/* Chapter IV: Education & Engineering Chronological Journey */}
-        <OverclockJourney />
-
-        {/* Transition Break 4 */}
-        <div className="oc-break" aria-hidden="true">
-          <span>CHAPTER V · DIAGNOSTIC TERMINAL</span>
-        </div>
-
-        {/* Chapter V: Interactive Comic CLI Widget */}
-        <OverclockTerminal />
-
-        {/* Chapter VI: Reader Mail & Direct Connect Panel */}
-        <OverclockContact />
-
-        {/* Comic Colophon & Footer */}
-        <OverclockFooter />
-      </div>
-    </main>
+    <SiteShell>
+      <HeroSection />
+      <BlueprintDivider fig="FIG. 01" label="CAPABILITIES // ARCH" />
+      <CapabilitiesSection />
+      <BlueprintDivider fig="FIG. 02" label="WORK // 07 SYSTEMS" />
+      <ProjectsSection projects={projects} />
+      <BlueprintDivider fig="FIG. 03" label="TELEMETRY // GIT RADAR" />
+      <TelemetrySection />
+      <BlueprintDivider fig="FIG. 04" label="JOURNEY // NOTES" />
+      <JourneySection focus={siteFocus} />
+      <BlueprintDivider fig="FIG. 05" label="JOURNAL // LATEST 03" />
+      <LatestPostsSection
+        posts={allPosts.slice(0, 3)}
+        totalCount={allPosts.length}
+      />
+      <BlueprintDivider fig="FIG. 06" label="COLOPHON // CONTACT" />
+    </SiteShell>
   );
 }

@@ -2,7 +2,9 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { projects, getProjectById } from '@/data/projects';
-import { OverclockDossierModal } from '@/components/OverclockDossierModal';
+import { SiteShell } from '@/components/SiteShell';
+import { DossierView } from '@/components/DossierView';
+import { ArrowLeftIcon } from '@/components/SiteIcons';
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -27,11 +29,11 @@ export async function generateMetadata({
   }
 
   return {
-    title: `${project.title} (${project.version}) // Sayan Deb Dossier`,
+    title: `${project.title} (${project.version}) — Sayan Deb`,
     description: project.fullDescription,
-    keywords: [project.title, ...project.techStack, 'Sayan Deb', 'ECE Engineer', 'Kolkata'],
+    keywords: [project.title, ...project.techStack, 'Sayan Deb', 'Software Developer'],
     openGraph: {
-      title: `${project.title} - ${project.shortDescription}`,
+      title: `${project.title} — ${project.shortDescription}`,
       description: project.fullDescription,
       type: 'article',
     },
@@ -47,17 +49,20 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <main className="oc">
-      <div className="oc-standalone-page">
-        <div className="oc-standalone-nav">
-          <Link href="/" className="oc-btn oc-btn-ghost oc-btn-sm">
-            ← Return to Main Comic Issue
+    <SiteShell mainClassName="sd-standalone-main">
+      <div className="sd-standalone-frame">
+        <div className="sd-standalone-bar">
+          <Link href="/" className="sd-btn sd-btn-ghost sd-btn-sm">
+            <ArrowLeftIcon />
+            Back to portfolio
           </Link>
-          <span className="oc-issue">PROJECT ARCHIVE // {project.projectNumber}</span>
+          <span className="sd-eyebrow">
+            Dossier · {project.projectNumber} · {project.version}
+          </span>
         </div>
 
-        <OverclockDossierModal project={project} isStandalone={true} />
+        <DossierView project={project} isStandalone={true} />
       </div>
-    </main>
+    </SiteShell>
   );
 }

@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local-only design notes, generated agent files, blog drafts & unconfigured CMS schemas
+AGENTS.md
+copied_for_agent.md
+tokens.md
+design_to _be_made_.md
+/content/
+/sanity/
