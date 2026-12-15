@@ -9,10 +9,13 @@
 - Location: Kolkata, West Bengal, India (IST / UTC+05:30)
 - Email: sayandeb2006@gmail.com
 - GitHub: https://github.com/helloSayanDeb
+- X: https://x.com/helloSayanDeb
+- Telegram: https://t.me/helloSayanDeb
 - LinkedIn: https://www.linkedin.com/in/hellosayandeb
 
 ## Primary Routes
 
+- GitHub activity: `/activity`
 - Portfolio Home: `/`
 - Engineering Blog: `/blog`
 - Blog Article Reader: `/blog/[slug]`

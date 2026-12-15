@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Instrument_Sans, Urbanist, IBM_Plex_Mono } from 'next/font/google';
 import { SiteProvider } from '@/components/SiteContext';
-import { ContactDialog } from '@/components/ContactDialog';
 import { CliDrawer } from '@/components/CliDrawer';
-import { BottomBlurScrim } from '@/components/BottomBlurScrim';
 import './globals.css';
 import './extensions.css';
+import './portfolio.css';
+import './frost.css';
 
 const instrumentSans = Instrument_Sans({
   weight: ['400', '500', '600'],
@@ -88,16 +88,15 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en" data-scroll-behavior="smooth" suppressHydrationWarning
       className={`${instrumentSans.variable} ${urbanist.variable} ${ibmPlexMono.variable}`}
     >
       <body className="sd">
+        <script dangerouslySetInnerHTML={{__html:"try{if(localStorage.getItem('theme')==='light') document.documentElement.dataset.theme='light'}catch{}"}}/>
         <SiteProvider>
           {children}
           {modal}
-          <ContactDialog />
           <CliDrawer />
-          <BottomBlurScrim />
         </SiteProvider>
       </body>
     </html>

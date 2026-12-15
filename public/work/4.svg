@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 576">
+<defs><radialGradient id="a" cx="70%" cy="72%" r="75%"><stop stop-color="#034e53"/><stop offset="1" stop-color="#071820"/></radialGradient><pattern id="p" width="24" height="24" patternUnits="userSpaceOnUse"><path stroke="#94f6ef" opacity=".14" fill="none" d="M0 24V0H24"/></pattern><path id="wave" d="M0 315h90q20-30 40 0h24l12 26 18-115 22 152 16-63h23q26-46 53 0h45"/></defs>
+<rect width="1024" height="576" fill="url(#a)"/><rect width="1024" height="576" fill="url(#p)"/>
+<g font-family="Arial,sans-serif" fill="white"><text x="76" y="150" font-size="84" font-weight="bold">BIPSS</text><text x="80" y="197" font-size="28" fill="#afdedb">Biomedical sensor telemetry</text><text x="80" y="494" font-size="20" letter-spacing="4">ANDROID   /   BLE GATT</text></g>
+<g fill="none" stroke="#60ffe1" stroke-width="5" stroke-linejoin="round"><use href="#wave"/><use href="#wave" x="342"/><use href="#wave" x="684"/></g></svg>

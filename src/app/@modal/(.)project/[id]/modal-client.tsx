@@ -3,7 +3,7 @@
 import React, { useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Project } from '@/types';
-import { DossierView } from '@/components/DossierView';
+import { ProjectStory } from '@/components/ProjectStory';
 
 export function ProjectModalClient({ project }: { project: Project }) {
   const router = useRouter();
@@ -41,5 +41,5 @@ export function ProjectModalClient({ project }: { project: Project }) {
     scheduleModalSlotSync();
   }, [router, scheduleModalSlotSync]);
 
-  return <DossierView project={project} onClose={handleClose} />;
+  return <ProjectStory project={project} onClose={handleClose} />;
 }

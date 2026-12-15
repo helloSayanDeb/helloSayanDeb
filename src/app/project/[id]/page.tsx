@@ -1,10 +1,8 @@
 import { notFound } from 'next/navigation';
-import Link from 'next/link';
 import type { Metadata } from 'next';
 import { projects, getProjectById } from '@/data/projects';
 import { SiteShell } from '@/components/SiteShell';
-import { DossierView } from '@/components/DossierView';
-import { ArrowLeftIcon } from '@/components/SiteIcons';
+import { ProjectStory } from '@/components/ProjectStory';
 
 interface ProjectPageProps {
   params: Promise<{ id: string }>;
@@ -31,7 +29,12 @@ export async function generateMetadata({
   return {
     title: `${project.title} (${project.version}) — Sayan Deb`,
     description: project.fullDescription,
-    keywords: [project.title, ...project.techStack, 'Sayan Deb', 'Software Developer'],
+    keywords: [
+      project.title,
+      ...project.techStack,
+      'Sayan Deb',
+      'Software Developer',
+    ],
     openGraph: {
       title: `${project.title} — ${project.shortDescription}`,
       description: project.fullDescription,
@@ -49,20 +52,8 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
   }
 
   return (
-    <SiteShell mainClassName="sd-standalone-main">
-      <div className="sd-standalone-frame">
-        <div className="sd-standalone-bar">
-          <Link href="/" className="sd-btn sd-btn-ghost sd-btn-sm">
-            <ArrowLeftIcon />
-            Back to portfolio
-          </Link>
-          <span className="sd-eyebrow">
-            Dossier · {project.projectNumber} · {project.version}
-          </span>
-        </div>
-
-        <DossierView project={project} isStandalone={true} />
-      </div>
+    <SiteShell>
+      <ProjectStory project={project} />
     </SiteShell>
   );
 }

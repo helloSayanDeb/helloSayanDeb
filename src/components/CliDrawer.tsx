@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { projects } from '@/data/projects';
 import { useSite } from './SiteContext';
+import { Terminal, CornerDownLeft } from 'lucide-react';
 import { CloseIcon } from './SiteIcons';
 
 interface LogLine {
@@ -12,16 +13,15 @@ interface LogLine {
 }
 
 const SHORTCUT_CHIPS = [
-  'help',
-  'whoami',
-  'skills',
   'projects',
+  'skills',
+  'education',
+  'contact',
   'blog',
   'links',
   'resume',
-  'open 1',
-  'dossier 1',
-  'contact',
+  'activity',
+  'help',
   'clear',
 ];
 
@@ -35,16 +35,7 @@ export function CliDrawer() {
   const [inputVal, setInputVal] = useState('');
   const [commandHistory, setCommandHistory] = useState<string[]>([]);
   const [historyIndex, setHistoryIndex] = useState(-1);
-  const [history, setHistory] = useState<LogLine[]>([
-    {
-      type: 'info',
-      text: 'Sayan Deb Interactive Console [Software Developer · Kolkata]',
-    },
-    {
-      type: 'info',
-      text: 'Type "help" or click any shortcut chip above to query the portfolio.',
-    },
-  ]);
+  const [history, setHistory] = useState<LogLine[]>([]);
 
   useEffect(() => {
     const dlg = dialogRef.current;
@@ -74,7 +65,10 @@ export function CliDrawer() {
     const cmd = parts[0].toLowerCase();
     const arg = parts.slice(1).join(' ').trim();
 
-    const next: LogLine[] = [...history, { type: 'input', text: `$ ${trimmed}` }];
+    const next: LogLine[] = [
+      ...history,
+      { type: 'input', text: `$ ${trimmed}` },
+    ];
 
     switch (cmd) {
       case 'help':
@@ -91,6 +85,7 @@ export function CliDrawer() {
   blog [slug]     - Open engineering blog (or specific post slug)
   links           - Open links & endpoint directory (/links)
   resume          - Open structured CV & print export (/resume)
+  activity        - GitHub activity
   linkedin        - Open LinkedIn profile
   github          - Open GitHub profile
   contact         - Display email & social handles
@@ -117,7 +112,7 @@ Location: Kolkata, West Bengal, India`,
       case 'education':
         next.push({
           type: 'output',
-          text: `1. Heritage Institute of Technology, Kolkata — Undergraduate B.Tech (2025–2029)
+          text: `1. Heritage Institute of Technology, Kolkata — B.Tech ECE (2025–2029)
 2. Purba Barasat Adarsha Bidyapeeth — Higher Secondary (Science PCMB)`,
         });
         break;
@@ -136,7 +131,10 @@ CORE: Data Structures & Algorithms, Local-First Tooling, Quantitative Finance`,
         next.push({
           type: 'output',
           text: projects
-            .map((p) => `  [0${p.id}] ${p.title} -> ${p.demoUrl || p.githubUrl}`)
+            .map(
+              (p) =>
+                `  [0${p.id}] ${p.title} -> ${p.demoUrl || p.githubUrl || 'Private'}`,
+            )
             .join('\n'),
         });
         break;
@@ -146,18 +144,17 @@ CORE: Data Structures & Algorithms, Local-First Tooling, Quantitative Finance`,
         const proj = projects.find((p) => p.id === id);
         if (proj?.demoUrl) {
           window.open(proj.demoUrl, '_blank', 'noopener,noreferrer');
-          const repoTag =
-            proj.isPrivate && proj.demoUrl.includes('github')
-              ? ' (private repo)'
-              : '';
+
           next.push({
             type: 'success',
-            text: `Opened [${proj.id}] ${proj.title}${repoTag} -> ${proj.demoUrl}`,
+            text: `Opened [${proj.id}] ${proj.title} -> ${proj.demoUrl}`,
           });
         } else {
           next.push({
             type: 'error',
-            text: `Invalid project id "${arg}". Use 1 through 7.`,
+            text: proj?.isPrivate
+              ? 'Private project. Use dossier 4 for details.'
+              : `Invalid project id "${arg}". Use 1 through 7.`,
           });
         }
         break;
@@ -202,6 +199,10 @@ CORE: Data Structures & Algorithms, Local-First Tooling, Quantitative Finance`,
         return;
       }
 
+      case 'activity':
+        closeCli();
+        router.push('/activity');
+        return;
       case 'links': {
         next.push({
           type: 'success',
@@ -230,7 +231,7 @@ CORE: Data Structures & Algorithms, Local-First Tooling, Quantitative Finance`,
         window.open(
           'https://www.linkedin.com/in/hellosayandeb',
           '_blank',
-          'noopener,noreferrer'
+          'noopener,noreferrer',
         );
         next.push({
           type: 'success',
@@ -242,7 +243,7 @@ CORE: Data Structures & Algorithms, Local-First Tooling, Quantitative Finance`,
         window.open(
           'https://github.com/helloSayanDeb',
           '_blank',
-          'noopener,noreferrer'
+          'noopener,noreferrer',
         );
         next.push({
           type: 'success',
@@ -254,8 +255,10 @@ CORE: Data Structures & Algorithms, Local-First Tooling, Quantitative Finance`,
         next.push({
           type: 'output',
           text: `Email: sayandeb2006@gmail.com
+GitHub: https://github.com/helloSayanDeb
+X: https://x.com/helloSayanDeb
 LinkedIn: https://www.linkedin.com/in/hellosayandeb
-GitHub: https://github.com/helloSayanDeb`,
+Telegram: https://t.me/helloSayanDeb`,
         });
         break;
 
@@ -304,8 +307,8 @@ GitHub: https://github.com/helloSayanDeb`,
   return (
     <dialog
       ref={dialogRef}
-      className="sd-dialog sd-dialog-md"
-      aria-labelledby="sd-cli-title"
+      className="console frost"
+      aria-labelledby="console-title"
       onCancel={(e) => {
         e.preventDefault();
         closeCli();
@@ -314,78 +317,62 @@ GitHub: https://github.com/helloSayanDeb`,
         if (e.target === dialogRef.current) closeCli();
       }}
     >
-      <div className="sd-cli-box">
-        <div className="sd-cli-head">
-          <span id="sd-cli-title">sayandeb@dev:~ (interactive console)</span>
-          <button
-            type="button"
-            className="sd-cli-close"
-            aria-label="Close CLI drawer"
-            onClick={closeCli}
-          >
+      <div>
+        <header>
+          <Terminal size={19} />
+          <h2 id="console-title">Command line</h2>
+          <button aria-label="Close CLI" onClick={closeCli}>
             <CloseIcon />
           </button>
-        </div>
-
-        <div className="sd-cli-chips" aria-label="CLI command shortcuts">
-          {SHORTCUT_CHIPS.map((chip) => (
-            <button
-              key={chip}
-              type="button"
-              onClick={() => {
-                executeCommand(chip);
-                inputRef.current?.focus();
-              }}
-            >
-              ${chip}
-            </button>
-          ))}
-        </div>
-
-        <div ref={logRef} className="sd-cli-log" role="log" aria-live="polite">
-          {history.map((line, idx) => (
-            <div
-              key={idx}
-              style={{
-                whiteSpace: 'pre-wrap',
-                marginBottom: '6px',
-                color:
-                  line.type === 'error'
-                    ? '#F87171'
-                    : line.type === 'success'
-                    ? '#4ADE80'
-                    : line.type === 'input'
-                    ? '#F5F5F1'
-                    : 'rgba(245, 245, 241, 0.78)',
-              }}
-            >
+        </header>
+        <div className="output" ref={logRef} role="log" aria-live="polite">
+          {history.length === 0 && (
+            <p>
+              Choose a command or type <code>help</code> to see all options.
+            </p>
+          )}
+          {history.map((line, i) => (
+            <p data-line={line.type} key={i}>
               {line.text}
-            </div>
+            </p>
           ))}
         </div>
-
         <form
-          className="sd-cli-form"
           onSubmit={(e) => {
             e.preventDefault();
             executeCommand(inputVal);
           }}
         >
-          <span className="sd-cli-prompt" aria-hidden="true">
-            &gt;
-          </span>
+          <span aria-hidden="true">›</span>
           <input
             ref={inputRef}
-            type="text"
-            value={inputVal}
-            onChange={(e) => setInputVal(e.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder='Type command (e.g. "blog", "links", "resume", "projects", "help")...'
             aria-label="CLI command input"
             autoComplete="off"
             spellCheck={false}
+            value={inputVal}
+            onChange={(e) => setInputVal(e.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder="Type a command…"
           />
+          <button aria-label="Run command">
+            <CornerDownLeft size={16} />
+          </button>
         </form>
+        <nav aria-label="CLI command shortcuts">
+          {SHORTCUT_CHIPS.filter((c) =>
+            c.startsWith(inputVal.toLowerCase()),
+          ).map((c) => (
+            <button
+              key={c}
+              onClick={() => {
+                executeCommand(c);
+                inputRef.current?.focus();
+              }}
+            >
+              {c}
+            </button>
+          ))}
+        </nav>
       </div>
     </dialog>
   );

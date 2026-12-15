@@ -14,18 +14,16 @@ export function ReadingProgressBar({
 
     const update = () => {
       raf = 0;
-      const scrollBottom = window.innerHeight + window.scrollY;
-      if (scrollBottom >= document.documentElement.scrollHeight - 28) {
-        setProgress(100);
-        return;
-      }
       const el = document.getElementById(targetId);
       if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const total = Math.max(120, el.offsetHeight - window.innerHeight * 0.35);
-      const passed = window.innerHeight * 0.35 - rect.top;
-      const pct = Math.min(100, Math.max(0, (passed / total) * 100));
-      setProgress(Math.round(pct));
+      const bottom = el.getBoundingClientRect().bottom + window.scrollY;
+      const distance = Math.max(1, bottom - window.innerHeight);
+      setProgress(
+        Math.min(
+          100,
+          Math.max(0, Math.round((window.scrollY / distance) * 100)),
+        ),
+      );
     };
 
     const onScroll = () => {
@@ -44,11 +42,12 @@ export function ReadingProgressBar({
   }, [targetId]);
 
   return (
-    <div className="sd-read-progress" aria-hidden="true">
-      <div
-        className="sd-read-progress-bar"
-        style={{ transform: `scaleX(${progress / 100})` }}
-      />
-    </div>
+    <div
+      className="article-progress"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuenow={progress}
+      style={{ width: progress + '%' }}
+    />
   );
 }

@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSite } from './SiteContext';
-import { ArrowUpRightIcon } from './SiteIcons';
+import { RefreshCw, ArrowUpRight } from 'lucide-react';
+import { socials } from '@/data/profile';
 
 interface ContributionDay {
   date: string;
@@ -42,65 +42,30 @@ function alignToWeeks(data: ContributionDay[]): ContributionDay[] {
   return result;
 }
 
-function getFallbackContributions(anchorIso = '2026-12-13'): ContributionDay[] {
-  const days: ContributionDay[] = [];
-  const anchor = new Date(`${anchorIso}T00:00:00Z`);
-  for (let i = 167; i >= 0; i--) {
-    const d = new Date(anchor);
-    d.setUTCDate(d.getUTCDate() - i);
-    const dateStr = d.toISOString().split('T')[0];
-    const dayOfWeek = d.getUTCDay();
-    const rand = (Math.sin(i * 12.9898) * 43758.5453) % 1;
-    const absRand = Math.abs(rand);
-
-    let count = 0;
-    let level = 0;
-    if (dayOfWeek !== 0 && absRand > 0.86) {
-      count = Math.floor(absRand * 4) + 1;
-      level = count >= 4 ? 4 : count >= 3 ? 3 : count >= 2 ? 2 : 1;
-    }
-
-    days.push({ date: dateStr, count, level });
-  }
-  return alignToWeeks(days);
-}
-
-const INITIAL_FALLBACK_MATRIX = getFallbackContributions('2026-12-13');
-
 export function TelemetrySection() {
-  const { openCli } = useSite();
   const [activeCell, setActiveCell] = useState<{
     date: string;
     count: number;
   } | null>(null);
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [latestPush, setLatestPush] = useState<PushEventInfo>({
-    repo: 'helloSayanDeb/latex-editor',
-    repoUrl: 'https://github.com/helloSayanDeb/latex-editor',
-    commitHash: '7bec197',
-    commitUrl:
-      'https://github.com/helloSayanDeb/latex-editor/commit/7bec19742e6b5569c16711055d55ceaeead3207a',
-    message: 'feat: update Vezquill local TeX compilation and vector PDF viewer',
-    branch: 'main',
-    timeAgo: 'recently',
-  });
-  const [contributions, setContributions] = useState<ContributionDay[]>(
-    INITIAL_FALLBACK_MATRIX
-  );
-  const [totalCount, setTotalCount] = useState<number>(29);
+  const [latestPush, setLatestPush] = useState<PushEventInfo | null>(null);
+  const [contributions, setContributions] = useState<ContributionDay[]>([]);
+  const [totalCount, setTotalCount] = useState<number | null>(null);
+  const [loaded, setLoaded] = useState(false);
 
   const fetchAllTelemetry = useCallback(async () => {
     try {
       const res = await fetch(
         'https://api.github.com/users/helloSayanDeb/events/public',
         {
+          signal: AbortSignal.timeout(8000),
           headers: { Accept: 'application/vnd.github.v3+json' },
-        }
+        },
       );
       if (res.ok) {
         const events = await res.json();
         const push = events.find(
-          (e: { type: string }) => e.type === 'PushEvent'
+          (e: { type: string }) => e.type === 'PushEvent',
         );
         if (push) {
           const repoName = push.repo.name;
@@ -115,7 +80,7 @@ export function TelemetrySection() {
             try {
               const commitRes = await fetch(
                 `https://api.github.com/repos/${repoName}/commits/${headSha}`,
-                { signal: AbortSignal.timeout(2500) }
+                { signal: AbortSignal.timeout(2500) },
               );
               if (commitRes.ok) {
                 const commitData = await commitRes.json();
@@ -134,14 +99,14 @@ export function TelemetrySection() {
           const now = new Date();
           const diffHours = Math.max(
             0,
-            Math.round((now.getTime() - date.getTime()) / (1000 * 60 * 60))
+            Math.round((now.getTime() - date.getTime()) / (1000 * 60 * 60)),
           );
           const timeAgo =
             diffHours <= 1
               ? 'just now'
               : diffHours < 24
-              ? `${diffHours}h ago`
-              : `${Math.round(diffHours / 24)}d ago`;
+                ? `${diffHours}h ago`
+                : `${Math.round(diffHours / 24)}d ago`;
 
           setLatestPush({
             repo: repoName,
@@ -157,12 +122,13 @@ export function TelemetrySection() {
         }
       }
     } catch {
-      // keep fallback push
+      // Leave the last successful result in place.
     }
 
     try {
       const res = await fetch(
-        'https://github-contributions-api.jogruber.de/v4/helloSayanDeb?y=last'
+        'https://github-contributions-api.jogruber.de/v4/helloSayanDeb?y=last',
+        { signal: AbortSignal.timeout(8000) },
       );
       if (res.ok) {
         const data = await res.json();
@@ -172,7 +138,7 @@ export function TelemetrySection() {
               date: c.date,
               count: c.count,
               level: c.level,
-            })
+            }),
           );
           const rawSlice = days.slice(-168);
           setContributions(alignToWeeks(rawSlice));
@@ -182,8 +148,9 @@ export function TelemetrySection() {
         }
       }
     } catch {
-      // keep fallback matrix
+      // Leave the last successful result in place.
     }
+    setLoaded(true);
   }, []);
 
   useEffect(() => {
@@ -205,171 +172,96 @@ export function TelemetrySection() {
     setTimeout(() => setIsRefreshing(false), 450);
   };
 
+  const periods = contributions.filter((d) => !d.isPad);
+  const count = periods.reduce((sum, d) => sum + d.count, 0);
   return (
-    <section
-      id="telemetry"
-      className="sd-section"
-      aria-labelledby="telemetry-title"
-    >
-      <div className="sd-tel-panel">
-        <div className="sd-tel-head">
-          <div>
-            <p className="sd-eyebrow">03 // Live Telemetry · @helloSayanDeb</p>
-            <h2 id="telemetry-title" className="sd-h2">
-              Commit radar &amp; push log
-            </h2>
-          </div>
-
-          <div className="sd-tel-controls">
-            <span className="sd-count-pill">{totalCount}+ commits logged</span>
-            <button
-              type="button"
-              className="sd-btn sd-btn-ghost sd-btn-sm"
-              onClick={handleRefresh}
-              disabled={isRefreshing}
-              aria-label="Refresh live GitHub telemetry"
-            >
-              {isRefreshing ? 'Refreshing...' : 'Refresh ↻'}
-            </button>
-            <button
-              type="button"
-              className="sd-btn sd-btn-ghost sd-btn-sm"
-              onClick={openCli}
-            >
-              &gt;_ CLI
-            </button>
-          </div>
-        </div>
-
-        <div
-          className="sd-push-card"
-          role="region"
-          aria-label="Latest GitHub push"
+    <section className="activity">
+      <div className="activity-heading">
+        <h1>GitHub activity</h1>
+        <button
+          className="frost"
+          onClick={handleRefresh}
+          disabled={isRefreshing}
         >
-          <div className="sd-push-top">
-            <span className="sd-push-branch">
-              <i className="sd-live-dot" aria-hidden="true" />
-              Latest Push · {latestPush.branch}
-            </span>
-            <span className="sd-push-time">{latestPush.timeAgo}</span>
-          </div>
-          <div className="sd-push-repo">
-            <a
-              href={latestPush.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {latestPush.repo} ↗
-            </a>
-            <a
-              href={latestPush.commitUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sd-push-sha"
-            >
-              #{latestPush.commitHash}
-            </a>
-          </div>
-          <p className="sd-push-msg">&ldquo;{latestPush.message}&rdquo;</p>
-        </div>
-
-        <div className="sd-probe" aria-live="polite">
-          <b>&gt; PROBE:</b>
-          {activeCell ? (
-            <span>
-              {activeCell.date} — {activeCell.count}{' '}
-              {activeCell.count === 1 ? 'commit' : 'commits'} recorded
-            </span>
-          ) : (
-            <span>
-              Hover or focus any cell below to inspect daily commit telemetry.
-            </span>
-          )}
-        </div>
-
-        <div className="sd-matrix-scroll">
-          <div className="sd-matrix-wrap">
-            <div className="sd-matrix-days" aria-hidden="true">
-              <span>Sun</span>
-              <span>Mon</span>
-              <span>Tue</span>
-              <span>Wed</span>
-              <span>Thu</span>
-              <span>Fri</span>
-              <span>Sat</span>
+          <RefreshCw size={15} />
+          {isRefreshing ? 'Updating…' : 'Refresh'}
+        </button>
+      </div>
+      <h2>Contributions</h2>
+      <div className="frost">
+        {periods.length ? (
+          <>
+            <div className="pulse-info">
+              <strong>{count} in the last 24 weeks</strong>
+              <span aria-live="polite">
+                {activeCell
+                  ? activeCell.date +
+                    ' · ' +
+                    activeCell.count +
+                    ' contributions'
+                  : periods[0].date + ' – ' + periods[periods.length - 1].date}
+              </span>
             </div>
-
-            <div
-              className="sd-matrix-grid"
-              role="group"
-              aria-label="24-week commit activity matrix"
-            >
-              {contributions.map((day, idx) =>
+            <div className="heat" role="group" aria-label="Daily contributions">
+              {contributions.map((day) =>
                 day.isPad ? (
-                  <span
-                    key={`pad-${day.date}-${idx}`}
-                    className="sd-mcell sd-mcell-pad"
-                    aria-hidden="true"
-                  />
+                  <i key={day.date} />
                 ) : (
                   <button
-                    key={`${day.date}-${idx}`}
-                    type="button"
-                    className={`sd-mcell lv-${Math.min(4, Math.max(0, day.level))}`}
-                    onMouseEnter={() =>
-                      setActiveCell({ date: day.date, count: day.count })
-                    }
-                    onMouseLeave={() => setActiveCell(null)}
-                    onFocus={() =>
-                      setActiveCell({ date: day.date, count: day.count })
-                    }
+                    key={day.date}
+                    className={'lv' + Math.min(4, day.level)}
+                    aria-label={day.date + ' · ' + day.count + ' contributions'}
+                    onFocus={() => setActiveCell(day)}
                     onBlur={() => setActiveCell(null)}
-                    onClick={() =>
-                      setActiveCell({ date: day.date, count: day.count })
-                    }
-                    aria-label={`${day.date}: ${day.count} contributions`}
+                    onMouseEnter={() => setActiveCell(day)}
+                    onMouseLeave={() => setActiveCell(null)}
+                    onClick={() => setActiveCell(day)}
                   />
-                )
+                ),
               )}
             </div>
-          </div>
-        </div>
-
-        <div className="sd-tel-foot">
-          <div className="sd-legend">
-            <span>Idle</span>
-            <div className="sd-legend-boxes" aria-hidden="true">
-              <span className="lv-0" />
-              <span className="lv-1" />
-              <span className="lv-2" />
-              <span className="lv-3" />
-              <span className="lv-4" />
-            </div>
-            <span>Active push</span>
-          </div>
-
-          <div className="sd-tel-links">
-            <a
-              href="https://github.com/helloSayanDeb"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sd-text-link"
-            >
-              GitHub profile
-              <ArrowUpRightIcon />
-            </a>
-            <a
-              href="https://github.com/helloSayanDeb?tab=repositories"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="sd-text-link"
-            >
-              All repositories
-              <ArrowUpRightIcon />
-            </a>
-          </div>
-        </div>
+          </>
+        ) : (
+          <p role="status">
+            {loaded
+              ? 'Contribution history is unavailable right now.'
+              : 'Loading contributions…'}
+          </p>
+        )}
+        <footer>
+          <a href={socials.GitHub}>
+            @helloSayanDeb <ArrowUpRight size={14} />
+          </a>
+          {totalCount !== null && <span>{totalCount} over the last year</span>}
+        </footer>
       </div>
+      <h2>Latest public push</h2>
+      <div className="frost commit">
+        {latestPush ? (
+          <>
+            <div className="commit-title">
+              <a href={latestPush.repoUrl}>
+                {latestPush.repo.split('/').pop()} ↗
+              </a>
+              <small>{latestPush.timeAgo}</small>
+            </div>
+            <p>{latestPush.message}</p>
+            <footer>
+              <span>{latestPush.branch}</span>
+              <a href={latestPush.commitUrl}>{latestPush.commitHash} ↗</a>
+            </footer>
+          </>
+        ) : (
+          <p>
+            {loaded ? 'No recent public push available.' : 'Checking GitHub…'}
+          </p>
+        )}
+      </div>
+      <footer>
+        <a href={socials.GitHub + '?tab=repositories'}>
+          Browse all repositories ↗
+        </a>
+      </footer>
     </section>
   );
 }

@@ -11,9 +11,7 @@ import {
 import { formatPostDate } from '@/lib/blog/format';
 import { renderBlogPostContent } from '@/lib/blog/render';
 import { SiteShell } from '@/components/SiteShell';
-import { BlueprintDivider } from '@/components/BlueprintDivider';
 import { ReadingProgressBar } from '@/components/blog/ReadingProgressBar';
-import { FloatingTocPortal } from '@/components/blog/FloatingTocPortal';
 import { CopyUrlButton } from '@/components/blog/CopyUrlButton';
 import { ArrowLeftIcon, ArrowRightIcon } from '@/components/SiteIcons';
 
@@ -143,20 +141,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           )}
         </header>
 
-        <BlueprintDivider
-          fig="FIG. R01"
-          label={`ARTICLE // ${toc.length} SECTIONS`}
-        />
+        {toc.length > 0 && (
+          <details className="article-index">
+            <summary>In this article</summary>
+            <nav aria-label="Article sections">
+              {toc.map((item) => (
+                <a
+                  key={item.id}
+                  href={'#' + item.id}
+                  style={{ paddingLeft: Math.max(0, item.level - 2) * 16 }}
+                >
+                  {item.text}
+                </a>
+              ))}
+            </nav>
+          </details>
+        )}
 
         <div id="article-body" className="sd-article-body-wrap">
           <div className="sd-prose">{content}</div>
         </div>
 
         {(prevPost || nextPost) && (
-          <nav
-            className="sd-article-pager"
-            aria-label="Adjacent blog articles"
-          >
+          <nav className="sd-article-pager" aria-label="Adjacent blog articles">
             <div className="sd-article-pager-cell">
               {prevPost ? (
                 <Link href={`/blog/${prevPost.slug}`} className="sd-pager-link">
@@ -196,8 +203,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </nav>
         )}
       </article>
-
-      <FloatingTocPortal toc={toc} title={post.title} targetId="article-body" />
     </SiteShell>
   );
 }
