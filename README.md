@@ -1,60 +1,66 @@
 <div align="center">
-  <img src="public/portfolio-banner.svg" alt="Sayan Deb — software developer, web, systems, vision and quant" width="100%">
-  <p>
-    <a href="https://debsayan.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-4353FF?style=flat-square&logo=vercel&logoColor=white" alt="Portfolio"></a>
-    <a href="https://debsayan.vercel.app/blog"><img src="https://img.shields.io/badge/Blog-252936?style=flat-square&logo=readthedocs&logoColor=white" alt="Blog"></a>
-    <a href="https://debsayan.vercel.app/resume"><img src="https://img.shields.io/badge/Resume-252936?style=flat-square" alt="Resume"></a>
-    <a href="https://www.linkedin.com/in/hellosayandeb"><img src="https://img.shields.io/badge/LinkedIn-252936?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn"></a>
-    <a href="https://x.com/helloSayanDeb"><img src="https://img.shields.io/badge/X-252936?style=flat-square&logo=x&logoColor=white" alt="X"></a>
-    <a href="mailto:sayandeb2006@gmail.com"><img src="https://img.shields.io/badge/Email-252936?style=flat-square&logo=gmail&logoColor=white" alt="Email"></a>
-  </p>
+  <img src="public/portfolio-banner.svg" alt="Sayan Deb — software developer" width="100%">
 </div>
 
-I build software for writing, electronics, and data analysis. I'm studying Electronics and Communication Engineering at Heritage Institute of Technology (2025–2029) in Kolkata, India.
+<div align="left">
 
-## Core stack
+**Software Developer** · Full-Stack TypeScript · Systems & Tooling · Vision & Quant<br>
+Kolkata, West Bengal, India (`IST · UTC+05:30`) · B.Tech ECE, Heritage Institute of Technology (`2025–2029`)
 
-| Focus | Technologies |
-| --- | --- |
-| Web applications | Next.js · React · TypeScript · Tailwind CSS |
-| Systems and tooling | Node.js · CodeMirror · TeX Live · Kotlin · BLE GATT |
-| Vision and graphics | TensorFlow.js · MediaPipe · WebGL · HTML5 Canvas |
-| Data and finance | Python · SQL · Web Crypto · AMFI / MFAPI |
+[![Portfolio](https://img.shields.io/badge/Portfolio-debsayan.vercel.app-4353FF?style=flat-square&logo=vercel&logoColor=white)](https://debsayan.vercel.app)
+[![GitHub](https://img.shields.io/badge/GitHub-%40helloSayanDeb-181816?style=flat-square&logo=github&logoColor=F5F5F1)](https://github.com/helloSayanDeb)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-in%2Fhellosayandeb-181816?style=flat-square&logo=linkedin&logoColor=F5F5F1)](https://www.linkedin.com/in/hellosayandeb)
+[![X](https://img.shields.io/badge/X-helloSayanDeb-181816?style=flat-square&logo=x&logoColor=white)](https://x.com/helloSayanDeb)
+[![Email](https://img.shields.io/badge/Email-sayandeb2006%40gmail.com-181816?style=flat-square&logo=gmail&logoColor=F5F5F1)](mailto:sayandeb2006@gmail.com)
 
-## Selected projects
+</div>
 
-| Project | What it does | Stack | Links |
-| --- | --- | --- | --- |
-| **Vezquill** | Local-first LaTeX editor with synchronized vector PDF preview | TypeScript, Node.js, CodeMirror, TeX Live | [Live](https://vezquill.vercel.app) · [Code](https://github.com/helloSayanDeb/latex-editor) |
-| **GestureLite** | Webcam hand gestures control a WebGL lamp | Next.js, TensorFlow.js, MediaPipe, WebGL | [Live](https://gesture-bulb.vercel.app) · [Code](https://github.com/helloSayanDeb/gesture-bulb) |
-| **ArthaDvisor** | Browser-based Indian mutual fund analysis and risk simulation | Next.js, TypeScript, Web Crypto, AMFI / MFAPI | [Live](https://arthadvisor.vercel.app) · [Code](https://github.com/helloSayanDeb/ArthaDvisor) |
-| **BIPSS** | Android companion for Bluetooth biomedical sensor telemetry | Kotlin, Android SDK, BLE GATT | Private · [Overview](https://debsayan.vercel.app/project/4) |
-| **NIARS Research Portal** | Research divisions and monograph archives | Next.js, TypeScript, Tailwind CSS | [Live](https://niars.vercel.app) · Private source |
-| **NISL Official Web Portal** | Institute publications, gazette search, and accessible navigation | Next.js, React, TypeScript | [Live](https://nisl.vercel.app) · Private source |
-| **IoT Schematic Canvas** | Interactive I²C wiring and design rule checks | TypeScript, React, HTML5 Canvas | [Live](https://custom-eda-iot.vercel.app) · [Code](https://github.com/helloSayanDeb/custom-eda-iot) |
+---
 
-## Engineering notes
+I build fast, dependable software—turning local-first TeX toolchains, deterministic quantitative finance engines, hardware validation canvases, and real-time browser vision pipelines into clean tools.
 
-- [Browser LaTeX pipeline](https://debsayan.vercel.app/blog/lemmata-reactive-tex-ast)
-- [Monte Carlo risk simulation](https://debsayan.vercel.app/blog/arthadvisor-monte-carlo-risk)
-- [MediaPipe gesture pipeline](https://debsayan.vercel.app/blog/mediapipe-gesture-pipeline-32ms)
+This repository powers my personal portfolio at **[debsayan.vercel.app](https://debsayan.vercel.app)** and also doubles as a clean Markdown showcase you can link or reuse directly on a GitHub profile README.
 
-## Explore
+---
 
-[Portfolio](https://debsayan.vercel.app/) · [GitHub activity](https://debsayan.vercel.app/activity) · [Links](https://debsayan.vercel.app/links) · [Telegram](https://t.me/helloSayanDeb)
+### Core Stack
 
-<details>
-<summary>Run this portfolio locally</summary>
+| Track | Focus | Technologies |
+| :--- | :--- | :--- |
+| **01 · Full-Stack Web** | Accessible web platforms, static SSG architecture, crisp UI systems | `Next.js` · `TypeScript` · `React` · `Tailwind CSS` · `Framer Motion` |
+| **02 · Systems & Tooling** | Local-first LaTeX workstations, 2D I2C DRC canvases, Android BLE telemetry | `TypeScript` · `Node.js` · `CodeMirror` · `TeX Live` · `Kotlin` |
+| **03 · Vision & Quant** | Browser-native hand tracking & AES-GCM mutual fund analytics | `TensorFlow.js` · `MediaPipe` · `WebGL` · `Web Crypto` · `AMFI / MFAPI` |
 
-```sh
+---
+
+### Selected Builds
+
+| ID | Project | Summary | Stack | Links |
+| :--- | :--- | :--- | :--- | :--- |
+| `01` | **Vezquill** *(Flagship)* | High-performance local-first personal LaTeX workstation with sub-second CircuiTikZ/Math compile, vector PDF viewer, and AI LaTeX assistant | `TypeScript` `Node.js` `CodeMirror` `TeX Live` | [Live ↗](https://vezquill.vercel.app) · [Code](https://github.com/helloSayanDeb/latex-editor) |
+| `02` | **GestureLite** | Contactless WebGL smart lamp controlled via TensorFlow.js & MediaPipe 21-point hand tracking and live sensor HUD | `Next.js` `TypeScript` `TensorFlow.js` `MediaPipe` | [Live ↗](https://gesture-bulb.vercel.app) · [Code](https://github.com/helloSayanDeb/gesture-bulb) |
+| `03` | **ArthaDvisor** | Quantitative Indian mutual fund workbench with 72 instruments, live AMFI/MFAPI data, browser AES-GCM CAS vault, and SEBI overlap | `Next.js` `TypeScript` `Web Crypto` `AMFI` | [Live ↗](https://arthadvisor.vercel.app) · [Code](https://github.com/helloSayanDeb/ArthaDvisor) |
+| `04` | **BIPSS** | Android Bluetooth Low Energy (BLE GATT) biomedical telemetry companion for physiological sensor streams | `Kotlin` `Android SDK` `BLE GATT` | `Private Repo` |
+| `05` | **NIARS Research Portal** | Academic & research institute portal featuring static SSG export, scholar divisions, monographs, and edge security headers | `Next.js` `TypeScript` `Tailwind` `Framer Motion` | [Live ↗](https://niars.vercel.app) |
+| `06` | **NISL Official Web Portal** | Official web portal for National Institute of Science & Letters (NISL) with architectural linework, gazette search, and WCAG UX | `Next.js` `React` `TypeScript` `Tailwind` | [Live ↗](https://nisl.vercel.app) |
+| `07` | **IoT Schematic Canvas** | Browser 2D schematic canvas & I2C validator for nRF52840 / XIAO BLE with live DRC checks and bus simulation | `TypeScript` `React` `HTML5 Canvas` `I2C DRC` | [Live ↗](https://custom-eda-iot.vercel.app) · [Code](https://github.com/helloSayanDeb/custom-eda-iot) |
+
+---
+
+### Explore the Live Portfolio
+
+* **[`debsayan.vercel.app/`](https://debsayan.vercel.app/)** — Interactive portfolio, project dossiers (`/project/1`–`/project/7`), GitHub commit activity, and command palette (`/` or `⌘K`)
+* **[`debsayan.vercel.app/blog`](https://debsayan.vercel.app/blog)** — Engineering journal & build logs
+* **[`debsayan.vercel.app/resume`](https://debsayan.vercel.app/resume)** — Structured CV & printable view
+* **[`debsayan.vercel.app/links`](https://debsayan.vercel.app/links)** — Direct profiles & deployment directory
+
+---
+
+### Run Locally
+
+```bash
 git clone https://github.com/helloSayanDeb/helloSayanDeb.git
 cd helloSayanDeb
 npm ci
 npm run dev -- -p 9000
 ```
-
-Open [localhost:9000](http://localhost:9000). Project details live in [projects.ts](src/data/projects.ts) and profile links in [profile.ts](src/data/profile.ts).
-
-Use `npm run lint` and `npm run build` for checks.
-
-</details>
