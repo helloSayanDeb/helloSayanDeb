@@ -2,14 +2,9 @@
   <img src="public/portfolio-banner.svg" alt="Sayan Deb — software developer" width="100%">
 </div>
 
-<div class="center my-spacer"></div>
-
-<style>
-  .my-spacer {
-    margin-bottom: 2.5em; /* Adjust based on your line-height */
-  }
-</style>
-
+<div>
+  <br><br>
+</div>
 
 <div align="center">
 
