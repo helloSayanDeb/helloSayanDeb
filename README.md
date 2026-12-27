@@ -2,7 +2,11 @@
   <img src="public/portfolio-banner.svg" alt="Sayan Deb — software developer" width="100%">
 </div>
 
-<div align="left">
+<div align="center">
+  
+</div>
+
+<div align="center">
 
 **Software Developer** · Full-Stack TypeScript · Systems & Tooling · Vision & Quant<br>
 Kolkata, West Bengal, India (`IST · UTC+05:30`) · B.Tech ECE, Heritage Institute of Technology (`2025–2029`)
