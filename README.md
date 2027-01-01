@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="public/portfolio-banner.svg" alt="Sayan Deb — software developer" width="100%">
+  <img src="public/github-profile-banner.png" alt="Sayan Deb, software developer in Kolkata, India. Email sayandeb2006@gmail.com. Portfolio at debsayan.vercel.app." width="100%">
 </div>
 
 <div>
